@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selfie Camera</title>
+<style>
+    html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #111;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .camera {
+        position: relative;
+        width: min(100vw, 600px);
+        aspect-ratio: 1152 / 1536;
+        overflow: hidden;
+    }
+
+    video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        z-index: 2;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="camera">
+    <video id="video" autoplay playsinline></video>
+    <img class="frame" src="alpona-frame-transparent.png" alt="">
+</div>
+
+<script>
+async function startCamera() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+            audio: false
+        });
+
+        document.getElementById("video").srcObject = stream;
+    } catch (err) {
+        alert("Camera permission was denied or unavailable.");
+        console.error(err);
+    }
+}
+
+startCamera();
+</script>
+
+</body>
+</html>
